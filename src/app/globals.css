@@ -67,6 +67,14 @@
     max-width: 640px;
   }
 
+  /* `.main` scrolls, the document must not. Without this, an absolutely
+     positioned element inside it (a `sr-only` label far down the page) is
+     placed against the document, which then grows as tall as the content
+     and scrolls too: on a phone the tab bar slid up over an empty screen. */
+  .main {
+    position: relative;
+  }
+
   .top {
     align-items: center;
   }
