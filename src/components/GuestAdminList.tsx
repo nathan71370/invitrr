@@ -2,6 +2,7 @@
 
 import { useActionState, useId, useState } from "react";
 import { useFormStatus } from "react-dom";
+import { Select } from "@azrodorza/inkrr/react";
 import { type FormState, removeGuestRsvp, setGuestRsvp } from "@/app/actions";
 import { Avatar } from "./Avatar";
 import { ConfirmSubmit } from "./ConfirmSubmit";
@@ -14,6 +15,11 @@ const LABELS: Record<RsvpStatus, string> = {
   maybe: "Peut-être",
   no: "Absent",
 };
+
+const STATUS_OPTIONS = (Object.keys(LABELS) as RsvpStatus[]).map((value) => ({
+  value,
+  label: LABELS[value],
+}));
 
 function SaveButton({ dirty }: { dirty: boolean }) {
   const { pending } = useFormStatus();
@@ -60,19 +66,14 @@ function Row({ guest, slug }: { guest: RsvpView; slug: string }) {
         <label className="sr-only" htmlFor={`${id}-status`}>
           Réponse de {guest.name}
         </label>
-        <select
+        <Select
           id={`${id}-status`}
           name="status"
           value={status}
-          onChange={(event) => setStatus(event.target.value as RsvpStatus)}
+          onChange={(value) => setStatus(value as RsvpStatus)}
+          options={STATUS_OPTIONS}
           className="select-pill"
-        >
-          {(Object.keys(LABELS) as RsvpStatus[]).map((value) => (
-            <option key={value} value={value}>
-              {LABELS[value]}
-            </option>
-          ))}
-        </select>
+        />
 
         {status === "yes" ? (
           <span className="flex items-center gap-1.5">
