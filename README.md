@@ -392,7 +392,7 @@ change.
 | `OIDC_ISSUER` | the OpenID Connect provider, at its public address (`https://auth.example.com`); required. Also used for photos and the member list |
 | `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET` | Invitrr's client with the provider (`convier`); required |
 | `OIDC_SCOPES` | `openid profile email groups` — `email` is needed to create or attach an account |
-| `DASHBOARD_URL` | optional: where people change their display name and photo (`https://dashboard.example.com`), linked from the profile page; when absent, the link is hidden |
+| `DASHBOARD_URL` | optional: where people change their display name and photo (`https://dashboard.example.com`), linked from the profile page when sign-in gives no account page (`/auth/account`); when absent, the link is hidden |
 | `IMMICH_URL`, `IMMICH_API_KEY` | shared photo albums; when absent, the feature is hidden |
 
 Deliberately not prefixed with `NEXT_PUBLIC_`: those variables are frozen at

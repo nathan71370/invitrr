@@ -71,17 +71,19 @@ export default async function ProfilePage() {
       <div className="surface-block mt-6">
         <p className="text-muted text-pretty">
           Ton pseudo et ta photo sont ceux de ton compte : les changer{" "}
-          {dashboard ? "sur le tableau de bord" : "chez ton fournisseur de connexion"} les change
+          {account ? "sur la page de ton compte" : dashboard ? "sur le tableau de bord" : "chez ton fournisseur de connexion"} les change
           aussi ici, et dans toutes tes applications.
         </p>
         {/* A plain link, not <Link>: `/auth/account` is served by the proxy
             and redirects to the provider's account page. */}
         {account && (
-          <a href={account} className="btn btn-quiet mt-4 mr-2">
+          <a href={account} className="btn btn-quiet mt-4">
             Mon compte
           </a>
         )}
-        {dashboard && (
+        {/* The dashboard link is the fallback of an instance whose provider has
+            no account page route: with one, it would be a second, staler way. */}
+        {!account && dashboard && (
           <a href={dashboard} className="btn btn-quiet mt-4">
             Changer mon pseudo ou ma photo ↗
           </a>
