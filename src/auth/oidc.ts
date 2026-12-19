@@ -1,5 +1,6 @@
 import { createOidcAuth, readConfig, type OidcAuth } from "oidc-app-auth";
 import { APP_NAME } from "@/lib/app";
+import { accountHrefFrom } from "./account";
 import { avatarUrl } from "./identity";
 import { noAuth } from "./mode";
 
@@ -24,4 +25,9 @@ export function photoUrl(avatarPath: string | null | undefined): string | null {
   // No provider in the no-sign-in mode, hence no photo: initials are shown.
   if (noAuth()) return null;
   return avatarUrl(avatarPath, oidc().config.issuer);
+}
+
+/** The "My account" link of a page, coming back to `next`; null without sign-in. */
+export function accountHref(next?: string): string | null {
+  return accountHrefFrom(noAuth(), (path) => oidc().accountPath(path), next);
 }

@@ -98,8 +98,9 @@ npm run lint
 
 Sign-in goes through OpenID Connect with the identity service shared by the
 whole domain: a single login for Invitrr, the dashboard and the other
-applications. `src/proxy.ts` serves `/auth/login`, `/auth/callback` and
-`/auth/logout`, renews the session and sends anyone who has none to the
+applications. `src/proxy.ts` serves `/auth/login`, `/auth/callback`,
+`/auth/logout` and `/auth/account` (the "Mon compte" link of the profile page,
+which leads to the provider's account page when it announces one), renews the session and sends anyone who has none to the
 sign-in page; Invitrr's session lives in its own encrypted cookie.
 An answer belongs to a person, not to a browser — you answer from your phone
 and correct it from your computer.

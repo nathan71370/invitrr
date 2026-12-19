@@ -6,6 +6,7 @@ import { formatRange } from "@/lib/datetime";
 import { listAnsweredEvents, listHostedEvents } from "@/lib/events";
 import { AuthProblem } from "@/components/AuthProblem";
 import { PageTop } from "@/components/PageTop";
+import { accountHref } from "@/auth/oidc";
 import { APP_NAME } from "@/lib/app";
 import { pageAuth } from "@/lib/session";
 
@@ -45,6 +46,7 @@ export default async function ProfilePage() {
   }
   const user = auth.user;
   const dashboard = dashboardUrl();
+  const account = accountHref("/profil");
   const now = requestTime();
 
   const [hosted, answered] = await Promise.all([
@@ -72,6 +74,13 @@ export default async function ProfilePage() {
           {dashboard ? "sur le tableau de bord" : "chez ton fournisseur de connexion"} les change
           aussi ici, et dans toutes tes applications.
         </p>
+        {/* A plain link, not <Link>: `/auth/account` is served by the proxy
+            and redirects to the provider's account page. */}
+        {account && (
+          <a href={account} className="btn btn-quiet mt-4 mr-2">
+            Mon compte
+          </a>
+        )}
         {dashboard && (
           <a href={dashboard} className="btn btn-quiet mt-4">
             Changer mon pseudo ou ma photo ↗
