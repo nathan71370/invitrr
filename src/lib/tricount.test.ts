@@ -4,7 +4,7 @@ import test, { describe } from "node:test";
 import {
   balances,
   dues,
-  duesLines,
+  duesByUser,
   formatEuros,
   isStale,
   membershipPayload,
@@ -131,33 +131,43 @@ describe("dues", () => {
   });
 });
 
-describe("duesLines", () => {
+describe("duesByUser", () => {
   const snapshot = {
-    members: { a: "Léo", b: "Nathan", c: "Mia" },
+    members: { a: "Léo", b: "Nathan", c: "Mia", d: "Ajouté à la main" },
     payments: [
       { from: "a", to: "b", cents: 1240 },
       { from: "c", to: "b", cents: 750 },
+      { from: "d", to: "a", cents: 300 },
     ],
   };
+  const userOf = new Map([
+    ["a", "u-leo"],
+    ["b", "u-nathan"],
+    ["c", "u-mia"],
+  ]);
+  const everyone = new Set(["u-leo", "u-nathan", "u-mia"]);
 
-  test("met les lignes de la personne en premier", () => {
-    const lines = duesLines(snapshot, "c");
-    assert.deepEqual(lines[0], { from: "Mia", to: "Nathan", cents: 750, mine: "from" });
-    assert.equal(lines[1].mine, null);
+  test("accroche chaque dette à la personne qui la doit", () => {
+    const split = duesByUser(snapshot, userOf, everyone, "u-nathan");
+    assert.deepEqual(split.byUser["u-leo"], {
+      owes: [{ to: "Nathan", toMe: true, cents: 1240 }],
+      owed: 300,
+    });
+    assert.deepEqual(split.byUser["u-mia"].owes, [{ to: "Nathan", toMe: true, cents: 750 }]);
+    assert.deepEqual(split.byUser["u-nathan"], { owes: [], owed: 1990 });
   });
 
-  test("marque ce qu'on doit à la personne", () => {
-    assert.deepEqual(
-      duesLines(snapshot, "b").map((l) => l.mine),
-      ["to", "to"],
-    );
+  test("écrit en entier la dette d'un membre absent de la liste", () => {
+    const split = duesByUser(snapshot, userOf, everyone, null);
+    assert.deepEqual(split.others, [{ from: "Ajouté à la main", to: "Léo", cents: 300 }]);
+    assert.equal(split.byUser["u-leo"].owes[0].toMe, false);
   });
 
-  test("sans membre connu, aucune ligne n'est la sienne", () => {
-    assert.deepEqual(
-      duesLines(snapshot, null).map((l) => l.mine),
-      [null, null],
-    );
+  test("un organisateur sans réponse reste nommé comme créancier", () => {
+    const split = duesByUser(snapshot, userOf, new Set(["u-leo", "u-mia"]), "u-nathan");
+    assert.equal(split.byUser["u-nathan"], undefined);
+    assert.equal(split.byUser["u-leo"].owes[0].to, "Nathan");
+    assert.equal(split.others.length, 1);
   });
 });
 

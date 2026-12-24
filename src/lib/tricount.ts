@@ -249,16 +249,47 @@ export const STALE_AFTER_MS = 60_000;
 export const isStale = (syncedAt: number | null, now: number): boolean =>
   syncedAt === null || now - syncedAt > STALE_AFTER_MS;
 
-export type DuesLine = { from: string; to: string; cents: number; mine: "from" | "to" | null };
+/** What the guest list writes under one person. */
+export type PersonDues = {
+  owes: { to: string; toMe: boolean; cents: number }[];
+  /** Total others owe this person. */
+  owed: number;
+};
 
-/** The viewer's own lines first; names are Tricount's, so a rename there shows here. */
-export function duesLines(snapshot: Dues, myUuid: string | null): DuesLine[] {
+export type DuesSplit = {
+  byUser: Record<string, PersonDues>;
+  /** Debts of tricount members the guest list does not show (added by hand
+   * in the app, or a host who never answered): spelled out in full. */
+  others: { from: string; to: string; cents: number }[];
+};
+
+/**
+ * Hangs each payment on the person who owes it. `userOf` maps a member UUID to
+ * an Invitrr user; names are Tricount's, so a rename there shows here.
+ */
+export function duesByUser(
+  snapshot: Dues,
+  userOf: Map<string, string>,
+  shown: Set<string>,
+  myUserId: string | null,
+): DuesSplit {
   const name = (uuid: string) => snapshot.members[uuid] ?? "Quelqu'un";
-  const lines = snapshot.payments.map((p): DuesLine => ({
-    from: name(p.from),
-    to: name(p.to),
-    cents: p.cents,
-    mine: p.from === myUuid ? "from" : p.to === myUuid ? "to" : null,
-  }));
-  return [...lines.filter((l) => l.mine), ...lines.filter((l) => !l.mine)];
+  const result: DuesSplit = { byUser: {}, others: [] };
+  const person = (userId: string) => (result.byUser[userId] ??= { owes: [], owed: 0 });
+
+  for (const payment of snapshot.payments) {
+    const debtor = userOf.get(payment.from);
+    const creditor = userOf.get(payment.to);
+    if (debtor && shown.has(debtor)) {
+      person(debtor).owes.push({
+        to: name(payment.to),
+        toMe: creditor !== undefined && creditor === myUserId,
+        cents: payment.cents,
+      });
+    } else {
+      result.others.push({ from: name(payment.from), to: name(payment.to), cents: payment.cents });
+    }
+    if (creditor && shown.has(creditor)) person(creditor).owed += payment.cents;
+  }
+  return result;
 }

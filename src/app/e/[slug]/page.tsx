@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { CalendarActions } from "@/components/CalendarActions";
-import { Dues } from "@/components/Dues";
 import { Chat } from "@/components/Chat";
 import { GuestList } from "@/components/GuestList";
 import { PageTop } from "@/components/PageTop";
@@ -74,7 +73,11 @@ export default async function EventPage({ params }: Props) {
     getOrigin(),
     loadConversation(found.id, user.id),
   ]);
-  const duesView = await readDues(event, user.id);
+  const duesView = await readDues(
+    event,
+    user.id,
+    guests.map((guest) => guest.userId),
+  );
 
   const counts = tally(guests);
   const mine = findMine(guests, user.id);
@@ -235,16 +238,9 @@ export default async function EventPage({ params }: Props) {
 
         <section>
           <h2 className="eyebrow mb-4">Qui sera là</h2>
-          <GuestList guests={guests} counts={counts} mineId={mine?.id} />
+          <GuestList guests={guests} counts={counts} mineId={mine?.id} dues={duesView} now={now} />
         </section>
       </div>
-
-      {duesView ? (
-        <section className="mt-12">
-          <h2 className="eyebrow mb-3">Les comptes</h2>
-          <Dues view={duesView} now={now} />
-        </section>
-      ) : null}
 
       <section className="mt-12">
         <h2 className="eyebrow mb-3">La conversation</h2>

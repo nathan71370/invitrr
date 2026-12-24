@@ -14,10 +14,14 @@ opening the app. The event already knows who comes.
 - Participants: the host and everyone who answered "yes" at that moment.
   Someone who answers "yes" later is added on the next sync. Nobody is ever
   removed. Companions ("+1") are not participants.
-- The event page shows a "Les comptes" block to every guest: the few payments
-  that clear all debts ("Léo doit 12,40 € à Nathan"), the viewer's own lines
-  first and worded "Tu dois…", a link to the Tricount, and when it was last
-  read.
+- The event page writes what each person owes on their row of the guest list
+  ("doit 12,40 € à Nathan"), from the few payments that clear all debts. The
+  link to the Tricount sits above the list, with when it was last read. Debts
+  of members the list does not show (added by hand in the app) are spelled
+  out under the link. (Revised the day of release: it first was a separate
+  "Les comptes" block, which a long guest list pushed out of sight.)
+- The guest list is bounded in height and scrolls on its own, so a long one
+  no longer hides the conversation.
 - Expenses are entered in the Tricount app. Invitrr only reads.
 
 Non-goals: entering expenses from Invitrr, notifications or reminders,

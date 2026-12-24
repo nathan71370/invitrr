@@ -10,9 +10,9 @@ import {
   users,
 } from "@/db/schema";
 import {
-  type DuesLine,
+  type DuesSplit,
   dues,
-  duesLines,
+  duesByUser,
   isStale,
   membershipPayload,
   parseDues,
@@ -191,25 +191,37 @@ export async function syncQuietly(event: EventRow): Promise<void> {
   }
 }
 
-export type DuesView = {
+export type DuesView = DuesSplit & {
   link: string;
   /** Null when Tricount was never read: only the link can be shown. */
   syncedAt: number | null;
-  lines: DuesLine[];
 };
 
-export async function readDues(event: EventRow, userId: string): Promise<DuesView | null> {
+/** `shown` is who the guest list displays: their debts are written on their row. */
+export async function readDues(
+  event: EventRow,
+  userId: string,
+  shown: string[],
+): Promise<DuesView | null> {
   if (!event.tricountToken) return null;
   const snapshot = parseDues(event.tricountDues);
-  const [mine] = await db
-    .select({ uuid: tricountMembers.memberUuid })
+  const mapped = await db
+    .select()
     .from(tricountMembers)
-    .where(and(eq(tricountMembers.eventId, event.id), eq(tricountMembers.userId, userId)))
-    .limit(1);
+    .where(eq(tricountMembers.eventId, event.id));
+
+  const split = snapshot
+    ? duesByUser(
+        snapshot,
+        new Map(mapped.map((row) => [row.memberUuid, row.userId])),
+        new Set(shown),
+        userId,
+      )
+    : { byUser: {}, others: [] };
 
   return {
+    ...split,
     link: shareLink(event.tricountToken),
     syncedAt: snapshot ? event.tricountSyncedAt : null,
-    lines: snapshot ? duesLines(snapshot, mine?.uuid ?? null) : [],
   };
 }
