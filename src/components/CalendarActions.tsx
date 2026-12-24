@@ -9,10 +9,10 @@ export function CalendarActions({
   origin: string;
 }) {
   return (
-    <div className="flex flex-wrap gap-2.5">
+    <div className="flex flex-wrap gap-2.5 sm:grid sm:grid-cols-2 sm:gap-x-4">
       <a
         href={`/api/e/${event.slug}/ics`}
-        className="btn btn-quiet"
+        className="btn btn-quiet sm:w-full sm:justify-center"
         download
         data-testid="ics-download"
       >
@@ -22,7 +22,7 @@ export function CalendarActions({
         href={googleCalendarUrl(event, origin)}
         target="_blank"
         rel="noreferrer noopener"
-        className="btn btn-quiet"
+        className="btn btn-quiet sm:w-full sm:justify-center"
       >
         Google Agenda ↗
       </a>

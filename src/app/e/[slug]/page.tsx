@@ -17,6 +17,7 @@ import { pageAuth } from "@/lib/session";
 import { syncMembers } from "@/lib/accounts";
 import { APP_NAME } from "@/lib/app";
 import { getOrigin } from "@/lib/origin";
+import { readAgo } from "@/lib/tricount";
 import { readDues, refreshIfStale } from "@/lib/tricount-sync";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -202,9 +203,11 @@ export default async function EventPage({ params }: Props) {
 
           {/* Under the answer, not above it: the calendar matters once you
               have said yes, and on a phone it used to push the question down. */}
-          <section className="flex flex-wrap gap-x-10 gap-y-6">
+          {/* Every button the same width on a two-column grid, each under its
+              own label: the calendar pair fills a row, the rest follow. */}
+          <section className="grid gap-x-4 gap-y-6 sm:grid-cols-2">
             {past ? null : (
-              <div>
+              <div className="sm:col-span-2">
                 <h2 className="eyebrow mb-2">Ajouter à mon calendrier</h2>
                 <CalendarActions event={event} origin={origin} />
               </div>
@@ -217,13 +220,36 @@ export default async function EventPage({ params }: Props) {
                   href={event.immichShareUrl}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="btn btn-quiet"
+                  className="btn btn-quiet sm:w-full sm:justify-center"
                 >
                   Voir et déposer des photos ↗
                 </a>
               </div>
             ) : null}
 
+            {duesView ? (
+              <div>
+                <h2 className="eyebrow mb-2">Les comptes</h2>
+                <a
+                  href={duesView.link}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="btn btn-quiet sm:w-full sm:justify-center"
+                >
+                  Ouvrir le tricount ↗
+                </a>
+                <p className="text-muted mt-2 text-sm">
+                  {duesView.syncedAt === null
+                    ? "Pas encore lus."
+                    : `${
+                        duesView.others.length === 0 &&
+                        Object.keys(duesView.byUser).length === 0
+                          ? "Tout le monde est quitte · "
+                          : ""
+                      }lus ${readAgo(duesView.syncedAt, now)}`}
+                </p>
+              </div>
+            ) : null}
             <div>
               <h2 className="eyebrow mb-2">Faire passer</h2>
               <ShareButton
@@ -231,6 +257,7 @@ export default async function EventPage({ params }: Props) {
                 title={event.title}
                 text={`${event.title} — ${when}`}
                 label="Partager le lien"
+                className="btn btn-quiet sm:w-full sm:justify-center"
               />
             </div>
           </section>
@@ -238,7 +265,7 @@ export default async function EventPage({ params }: Props) {
 
         <section>
           <h2 className="eyebrow mb-4">Qui sera là</h2>
-          <GuestList guests={guests} counts={counts} mineId={mine?.id} dues={duesView} now={now} />
+          <GuestList guests={guests} counts={counts} mineId={mine?.id} dues={duesView} />
         </section>
       </div>
 
