@@ -25,6 +25,7 @@ Your guests say whether they are coming, add it to their calendar in one click, 
 - **A conversation per event**: who brings what, at what time; with reactions.
 - **In the calendar**: an `.ics` file for Apple Calendar and Outlook, and a Google Calendar link.
 - **For the host**: edit the event, correct an answer on someone's behalf, attach a shared Immich photo album.
+- **Who owes whom**: the host opens a Tricount for the event in one click, with everyone who is coming already in it; the event page shows the payments that settle the accounts.
 - Light and dark themes, designed for phones, installable as an app. The interface is in French.
 
 | An event's page | Dark theme | On a phone |
@@ -260,6 +261,28 @@ all guests on the event page.
 The album is created **after** the event: an Immich outage never prevents
 inviting people, and the administration button is then used to retry.
 
+## Tricount
+
+Setting `TRICOUNT_ENABLED=1` adds a button to the administration page that
+creates a [Tricount](https://tricount.com) for the event: it carries the
+event's title, and the host and everyone who answered "yes" are its
+participants. Whoever answers "yes" later is added too; nobody is ever
+removed. Expenses are typed in the Tricount app, and the event page shows
+every guest the few payments that settle the accounts, read again at most
+once a minute.
+
+Tricount has no public API. This goes through the private API of its mobile
+app, which is **unofficial**: it can change or be blocked without notice, and
+using it is at your own risk. Invitrr is not affiliated with Tricount or
+bunq. Everything is built so that a failure costs nothing: the event page
+keeps the last accounts it read and the link to the Tricount. If Tricount
+answers "Please update your app", set `TRICOUNT_USER_AGENT` to the string a
+current version of the app announces.
+
+Invitrr signs in to Tricount as one anonymous installation per server, kept
+in its database: keep the data volume, or Invitrr can no longer add
+participants to the Tricounts it created.
+
 The calendar button offers an `.ics` file (Apple Calendar, Outlook,
 Thunderbird) and a Google Calendar link. The `UID` of the `.ics` file is
 stable: downloading it again after a change updates the entry instead of
@@ -299,7 +322,7 @@ src/
   components/     interface — never talks to the database
   db/             Drizzle schema and libSQL client
   lib/            pure functions: ics, time zones, validation, photo,
-                  allowlist, codes, migration, Immich client
+                  allowlist, codes, migration, Immich and Tricount clients
 ```
 
 Each module in `lib/` has a single responsibility and its own tests. Pages are
@@ -394,6 +417,8 @@ change.
 | `OIDC_SCOPES` | `openid profile email groups` — `email` is needed to create or attach an account |
 | `DASHBOARD_URL` | optional: where people change their display name and photo (`https://dashboard.example.com`), linked from the profile page when sign-in gives no account page (`/auth/account`); when absent, the link is hidden |
 | `IMMICH_URL`, `IMMICH_API_KEY` | shared photo albums; when absent, the feature is hidden |
+| `TRICOUNT_ENABLED` | `1` to let hosts create a Tricount for an event (unofficial API, see above); off by default |
+| `TRICOUNT_USER_AGENT` | optional: the app version announced to Tricount, when the built-in one is refused |
 
 Deliberately not prefixed with `NEXT_PUBLIC_`: those variables are frozen at
 build time, which would tie a built image to a single domain. `SITE_URL` is

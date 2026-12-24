@@ -1,5 +1,6 @@
 import { deleteEvent, updateEvent } from "@/app/actions";
 import { AlbumButton } from "@/components/AlbumButton";
+import { TricountButton } from "@/components/TricountButton";
 import { ConfirmSubmit } from "@/components/ConfirmSubmit";
 import { CopyField } from "@/components/CopyField";
 import { GuestAdminList } from "@/components/GuestAdminList";
@@ -12,6 +13,7 @@ import { pageAuth } from "@/lib/session";
 import { tally } from "@/lib/rsvp";
 import { immichConfigured, readImmichConfig } from "@/lib/immich";
 import { getOrigin } from "@/lib/origin";
+import { shareLink, tricountEnabled } from "@/lib/tricount";
 import { epochToLocalInput } from "@/lib/zoned";
 
 export const metadata = { robots: { index: false } };
@@ -126,6 +128,25 @@ export default async function ManagePage({
             )}
           </section>
 
+          {event.tricountToken ? (
+            <section>
+              <h2 className="eyebrow mb-3">Tricount</h2>
+              <a
+                href={shareLink(event.tricountToken)}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="btn btn-quiet"
+              >
+                Ouvrir le tricount ↗
+              </a>
+            </section>
+          ) : tricountEnabled() ? (
+            <section>
+              <h2 className="eyebrow mb-3">Tricount</h2>
+              <TricountButton slug={event.slug} />
+            </section>
+          ) : null}
+
           <form action={deleteEvent} className="border-line border-t pt-6">
             <input type="hidden" name="slug" value={event.slug} />
             <h2 className="eyebrow">Zone sans retour</h2>
@@ -135,6 +156,7 @@ export default async function ManagePage({
                 ? "la conversation"
                 : `les ${total} réponse${total > 1 ? "s" : ""} reçue${total > 1 ? "s" : ""}`}
               . Le lien partagé cessera de fonctionner immédiatement.
+              {event.tricountToken ? " Le tricount, lui, reste ouvert." : ""}
             </p>
             <ConfirmSubmit
               label="Supprimer l'événement"

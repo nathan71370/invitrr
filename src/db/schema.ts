@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { index, integer, sqliteTable, text, unique } from "drizzle-orm/sqlite-core";
+import { index, integer, primaryKey, sqliteTable, text, unique } from "drizzle-orm/sqlite-core";
 
 /**
  * Miroir local des comptes du SSO.
@@ -32,6 +32,12 @@ export const events = sqliteTable("events", {
   hostUserId: text("host_user_id").references(() => users.id),
   immichAlbumId: text("immich_album_id"),
   immichShareUrl: text("immich_share_url"),
+  tricountId: integer("tricount_id"),
+  /** The sharing token: what the link is built from, and what readings use. */
+  tricountToken: text("tricount_token"),
+  /** Last settlement plan read from Tricount, as JSON: shown when it is down. */
+  tricountDues: text("tricount_dues"),
+  tricountSyncedAt: integer("tricount_synced_at"),
   title: text("title").notNull(),
   description: text("description"),
   location: text("location"),
@@ -152,3 +158,31 @@ export type RsvpStatus = RsvpRow["status"];
 /** Legacy cookie-identified answers. Kept as an archive; never read by the app
  * after the promotion pass in lib/migrate.ts. */
 export type GuestRow = typeof guests.$inferSelect;
+
+/**
+ * Invitrr's identity at Tricount: one "installation" of the app per server.
+ * The device token comes back from the first login only and every later one
+ * needs it, so losing this row means losing write access to every tricount
+ * created so far.
+ */
+export const tricountInstallation = sqliteTable("tricount_installation", {
+  id: integer("id").primaryKey(),
+  appId: text("app_id").notNull(),
+  publicKeyPem: text("public_key_pem").notNull(),
+  deviceToken: text("device_token"),
+});
+
+/** Which member of an event's tricount a person is. Invitrr picks the UUID. */
+export const tricountMembers = sqliteTable(
+  "tricount_members",
+  {
+    eventId: text("event_id")
+      .notNull()
+      .references(() => events.id, { onDelete: "cascade" }),
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    memberUuid: text("member_uuid").notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.eventId, table.userId] })],
+);

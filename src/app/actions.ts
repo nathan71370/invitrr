@@ -4,12 +4,14 @@ import { and, eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { db, ready } from "@/db";
-import { events, rsvps } from "@/db/schema";
+import { events, rsvps, tricountMembers } from "@/db/schema";
 import { getEventBySlug, requireOwnedEvent } from "@/lib/events";
 import { newId, slugify } from "@/lib/ids";
 import { createSharedAlbum, immichConfigured, readImmichConfig } from "@/lib/immich";
 import { rsvpClosed } from "@/lib/rsvp";
 import { requireUser } from "@/lib/session";
+import { tricountEnabled } from "@/lib/tricount";
+import { createTricount, syncQuietly } from "@/lib/tricount-sync";
 import {
   eventInputSchema,
   fieldErrors,
@@ -136,6 +138,40 @@ export async function createAlbumForEvent(
   return { ok: true };
 }
 
+/**
+ * Creates the event's Tricount, with the host and everyone who said yes in it.
+ * Also the retry: a failure leaves the event intact and the button in place.
+ */
+export async function createTricountForEvent(
+  _prev: FormState,
+  form: FormData,
+): Promise<FormState> {
+  const slug = text(form, "slug");
+  const user = await requireUser(`/e/${slug}/manage`);
+  const event = await requireOwnedEvent(slug, user.id);
+
+  if (!tricountEnabled()) {
+    return { errors: { form: "Tricount n'est pas activé sur ce serveur." } };
+  }
+
+  if (!event.tricountToken) {
+    try {
+      await createTricount(event);
+    } catch (cause) {
+      console.error("[tricount] création impossible", cause);
+      return {
+        errors: {
+          form: "Tricount n'a pas répondu comme prévu. Réessaie dans un instant.",
+        },
+      };
+    }
+  }
+
+  revalidatePath(`/e/${event.slug}`);
+  revalidatePath(`/e/${event.slug}/manage`);
+  return { ok: true };
+}
+
 export async function submitRsvp(
   _prev: FormState,
   form: FormData,
@@ -181,6 +217,9 @@ export async function submitRsvp(
       // Answering for yourself clears the host's mark: the answer is yours again.
       set: { status, plusOnes: heads, message, hostEditedAt: null, updatedAt: now },
     });
+
+  // A new "yes" joins the Tricount; nobody ever leaves it.
+  if (status === "yes") await syncQuietly(event);
 
   revalidatePath(`/e/${slug}`);
   return { ok: true };
@@ -236,6 +275,8 @@ export async function setGuestRsvp(
     })
     .where(and(eq(rsvps.id, rsvpId), eq(rsvps.eventId, event.id)));
 
+  if (status === "yes") await syncQuietly(event);
+
   revalidatePath(`/e/${event.slug}`);
   revalidatePath(`/e/${event.slug}/manage`);
   return { ok: true };
@@ -278,6 +319,8 @@ export async function deleteEvent(form: FormData): Promise<void> {
   const user = await requireUser(`/e/${slug}/manage`);
   const event = await requireOwnedEvent(slug, user.id);
 
+  // The Tricount itself is left alone: the money in it outlives the invitation.
+  await db.delete(tricountMembers).where(eq(tricountMembers.eventId, event.id));
   await db.delete(rsvps).where(eq(rsvps.eventId, event.id));
   await db.delete(events).where(eq(events.id, event.id));
 

@@ -102,6 +102,10 @@ export function ready(): Promise<void> {
       ["events", "host_user_id", "TEXT"],
       ["events", "immich_album_id", "TEXT"],
       ["events", "immich_share_url", "TEXT"],
+      ["events", "tricount_id", "INTEGER"],
+      ["events", "tricount_token", "TEXT"],
+      ["events", "tricount_dues", "TEXT"],
+      ["events", "tricount_synced_at", "INTEGER"],
       ["guests", "email", "TEXT"],
       ["guests", "migrated_at", "INTEGER"],
       ["rsvps", "host_edited_at", "INTEGER"],
@@ -143,6 +147,23 @@ export function ready(): Promise<void> {
       `CREATE INDEX IF NOT EXISTS message_reactions_message_idx ON message_reactions (message_id)`,
     );
 
+    await client.execute(`
+      CREATE TABLE IF NOT EXISTS tricount_installation (
+        id INTEGER PRIMARY KEY CHECK (id = 1),
+        app_id TEXT NOT NULL,
+        public_key_pem TEXT NOT NULL,
+        device_token TEXT
+      )
+    `);
+    await client.execute(`
+      CREATE TABLE IF NOT EXISTS tricount_members (
+        event_id TEXT NOT NULL REFERENCES events(id) ON DELETE CASCADE,
+        user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        member_uuid TEXT NOT NULL,
+        PRIMARY KEY (event_id, user_id)
+      )
+    `);
+
     // Accounts replaced the secret admin link, but a database created before
     // them still carries `admin_token NOT NULL UNIQUE`. SQLite can neither drop
     // a column backed by a unique index nor relax NOT NULL, so the table is
@@ -158,6 +179,10 @@ export function ready(): Promise<void> {
           host_user_id TEXT REFERENCES users(id),
           immich_album_id TEXT,
           immich_share_url TEXT,
+          tricount_id INTEGER,
+          tricount_token TEXT,
+          tricount_dues TEXT,
+          tricount_synced_at INTEGER,
           title TEXT NOT NULL,
           description TEXT,
           location TEXT,

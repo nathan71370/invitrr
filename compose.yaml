@@ -51,6 +51,13 @@ services:
       DASHBOARD_URL: ${DASHBOARD_URL:-}
       IMMICH_URL: ${IMMICH_URL:-}
       IMMICH_API_KEY: ${IMMICH_API_KEY:-}
+      # Optional: "1" lets a host create a Tricount for an event and shows who
+      # owes whom on its page. This goes through the Tricount app's private
+      # API, which is unofficial and may stop working without notice.
+      # TRICOUNT_USER_AGENT overrides the app version Invitrr announces, for
+      # the day Tricount refuses the built-in one ("Please update your app").
+      TRICOUNT_ENABLED: ${TRICOUNT_ENABLED:-}
+      TRICOUNT_USER_AGENT: ${TRICOUNT_USER_AGENT:-}
 
     volumes:
       # Tout ce dont l'app se souvient vit ici. Sans ce volume, chaque

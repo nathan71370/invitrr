@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { CalendarActions } from "@/components/CalendarActions";
+import { Dues } from "@/components/Dues";
 import { Chat } from "@/components/Chat";
 import { GuestList } from "@/components/GuestList";
 import { PageTop } from "@/components/PageTop";
@@ -17,6 +18,7 @@ import { pageAuth } from "@/lib/session";
 import { syncMembers } from "@/lib/accounts";
 import { APP_NAME } from "@/lib/app";
 import { getOrigin } from "@/lib/origin";
+import { readDues, refreshIfStale } from "@/lib/tricount-sync";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -42,8 +44,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function EventPage({ params }: Props) {
   const { slug } = await params;
-  const event = await getEventBySlug(slug);
-  if (!event) notFound();
+  const found = await getEventBySlug(slug);
+  if (!found) notFound();
 
   // Every page needs a session: the guest list is exactly the sort of thing a
   // stranger with a leaked link should not read.
@@ -63,12 +65,16 @@ export default async function EventPage({ params }: Props) {
     redirect(`/login?next=${encodeURIComponent(`/e/${slug}`)}`);
   }
 
-  const [guests, host, origin, conversation] = await Promise.all([
-    listRsvps(event.id),
-    hostName(event),
+  // Alongside the rest, so a slow Tricount costs the page nothing extra until
+  // its own short timeout.
+  const [event, guests, host, origin, conversation] = await Promise.all([
+    refreshIfStale(found, requestTime()),
+    listRsvps(found.id),
+    hostName(found),
     getOrigin(),
-    loadConversation(event.id, user.id),
+    loadConversation(found.id, user.id),
   ]);
+  const duesView = await readDues(event, user.id);
 
   const counts = tally(guests);
   const mine = findMine(guests, user.id);
@@ -232,6 +238,13 @@ export default async function EventPage({ params }: Props) {
           <GuestList guests={guests} counts={counts} mineId={mine?.id} />
         </section>
       </div>
+
+      {duesView ? (
+        <section className="mt-12">
+          <h2 className="eyebrow mb-3">Les comptes</h2>
+          <Dues view={duesView} now={now} />
+        </section>
+      ) : null}
 
       <section className="mt-12">
         <h2 className="eyebrow mb-3">La conversation</h2>

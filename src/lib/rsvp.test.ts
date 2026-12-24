@@ -32,6 +32,10 @@ const event = (rsvpDeadline: number | null): EventRow => ({
   hostUserId: null,
   immichAlbumId: null,
   immichShareUrl: null,
+  tricountId: null,
+  tricountToken: null,
+  tricountDues: null,
+  tricountSyncedAt: null,
   rsvpDeadline,
   createdAt: 0,
 });

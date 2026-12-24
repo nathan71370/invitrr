@@ -1,0 +1,699 @@
+{
+ "Response": [
+  {
+   "Registry": {
+    "id": 129458480,
+    "created": "2026-12-24 07:21:16.988986",
+    "updated": "2026-12-24 07:21:17.360470",
+    "uuid": "a843435d-8d0b-4551-a3ea-ba9e932fe636",
+    "currency": "EUR",
+    "emoji": null,
+    "title": "Test",
+    "description": "",
+    "category": "GENERAL",
+    "status": "READ_WRITE",
+    "membership_uuid_active": null,
+    "memberships": [
+     {
+      "RegistryMembershipNonUser": {
+       "id": 542135563,
+       "created": "2026-12-24 07:21:17.013441",
+       "updated": "2026-12-24 07:21:17.638503",
+       "uuid": "4d0cbc7a-50ec-42df-bbe5-527af025ba6f",
+       "alias": {
+        "display_name": "tricount participant",
+        "pointer": {
+         "type": "UUID",
+         "value": "27dd2de1-95e5-449f-9ce6-2baeb3a27863",
+         "name": "tricount participant"
+        }
+       },
+       "status": "ACTIVE",
+       "setting": {
+        "auto_add_card_transaction": "INACTIVE",
+        "time_auto_add_card_transaction_end": null,
+        "time_auto_add_card_transaction_start": null,
+        "card_ids": [],
+        "card_labels": []
+       },
+       "auto_add_card_transaction": "NONE",
+       "remover": null
+      }
+     },
+     {
+      "RegistryMembershipNonUser": {
+       "id": 542135564,
+       "created": "2026-12-24 07:21:17.314058",
+       "updated": "2026-12-24 07:21:17.651426",
+       "uuid": "46ac5471-6460-4646-8e3f-9e068316b2e7",
+       "alias": {
+        "display_name": "A",
+        "pointer": {
+         "type": "UUID",
+         "value": "46ac5471-6460-4646-8e3f-9e068316b2e7",
+         "name": "A"
+        }
+       },
+       "status": "ACTIVE",
+       "setting": {
+        "auto_add_card_transaction": "INACTIVE",
+        "time_auto_add_card_transaction_end": null,
+        "time_auto_add_card_transaction_start": null,
+        "card_ids": [],
+        "card_labels": []
+       },
+       "auto_add_card_transaction": "NONE",
+       "remover": null
+      }
+     },
+     {
+      "RegistryMembershipNonUser": {
+       "id": 542135565,
+       "created": "2026-12-24 07:21:17.325874",
+       "updated": "2026-12-24 07:21:17.654787",
+       "uuid": "458bd8af-221e-4b83-957b-1a729ff22f0d",
+       "alias": {
+        "display_name": "B",
+        "pointer": {
+         "type": "UUID",
+         "value": "458bd8af-221e-4b83-957b-1a729ff22f0d",
+         "name": "B"
+        }
+       },
+       "status": "ACTIVE",
+       "setting": {
+        "auto_add_card_transaction": "INACTIVE",
+        "time_auto_add_card_transaction_end": null,
+        "time_auto_add_card_transaction_start": null,
+        "card_ids": [],
+        "card_labels": []
+       },
+       "auto_add_card_transaction": "NONE",
+       "remover": null
+      }
+     },
+     {
+      "RegistryMembershipNonUser": {
+       "id": 542135566,
+       "created": "2026-12-24 07:21:17.332196",
+       "updated": "2026-12-24 07:21:17.658694",
+       "uuid": "f9459366-0ded-4ed9-b6d2-4b603279c8e7",
+       "alias": {
+        "display_name": "C",
+        "pointer": {
+         "type": "UUID",
+         "value": "f9459366-0ded-4ed9-b6d2-4b603279c8e7",
+         "name": "C"
+        }
+       },
+       "status": "ACTIVE",
+       "setting": {
+        "auto_add_card_transaction": "INACTIVE",
+        "time_auto_add_card_transaction_end": null,
+        "time_auto_add_card_transaction_start": null,
+        "card_ids": [],
+        "card_labels": []
+       },
+       "auto_add_card_transaction": "NONE",
+       "remover": null
+      }
+     }
+    ],
+    "last_activity_timestamp": "2026-12-24 07:21:18.389231",
+    "public_identifier_token": "thaGTmIlEXqoqmgHoD",
+    "all_registry_entry": [
+     {
+      "RegistryEntry": {
+       "id": 2198342440,
+       "created": "2026-12-24 07:21:18.292976",
+       "updated": "2026-12-24 07:21:18.292976",
+       "uuid": "355e7bcb-1263-4a79-a0eb-37215d8b20e9",
+       "status": "ACTIVE",
+       "amount": {
+        "currency": "EUR",
+        "value": "4.00"
+       },
+       "amount_local": {
+        "currency": "EUR",
+        "value": "4.00"
+       },
+       "exchange_rate": "1",
+       "description": "Consigne",
+       "type": "MANUAL",
+       "type_transaction": "INCOME",
+       "membership_owned": {
+        "RegistryMembershipNonUser": {
+         "id": 542135566,
+         "created": "2026-12-24 07:21:17.332196",
+         "updated": "2026-12-24 07:21:17.658694",
+         "uuid": "f9459366-0ded-4ed9-b6d2-4b603279c8e7",
+         "alias": {
+          "display_name": "C",
+          "pointer": {
+           "type": "UUID",
+           "value": "f9459366-0ded-4ed9-b6d2-4b603279c8e7",
+           "name": "C"
+          }
+         },
+         "status": "ACTIVE",
+         "setting": {
+          "auto_add_card_transaction": "INACTIVE",
+          "time_auto_add_card_transaction_end": null,
+          "time_auto_add_card_transaction_start": null,
+          "card_ids": [],
+          "card_labels": []
+         },
+         "auto_add_card_transaction": "NONE",
+         "remover": null
+        }
+       },
+       "allocations": [
+        {
+         "amount": {
+          "currency": "EUR",
+          "value": "1.00"
+         },
+         "amount_local": {
+          "currency": "EUR",
+          "value": "1.00"
+         },
+         "membership": {
+          "RegistryMembershipNonUser": {
+           "id": 542135563,
+           "created": "2026-12-24 07:21:17.013441",
+           "updated": "2026-12-24 07:21:17.638503",
+           "uuid": "4d0cbc7a-50ec-42df-bbe5-527af025ba6f",
+           "alias": {
+            "display_name": "tricount participant",
+            "pointer": {
+             "type": "UUID",
+             "value": "27dd2de1-95e5-449f-9ce6-2baeb3a27863",
+             "name": "tricount participant"
+            }
+           }
+          }
+         },
+         "type": "AMOUNT"
+        },
+        {
+         "amount": {
+          "currency": "EUR",
+          "value": "1.00"
+         },
+         "amount_local": {
+          "currency": "EUR",
+          "value": "1.00"
+         },
+         "membership": {
+          "RegistryMembershipNonUser": {
+           "id": 542135564,
+           "created": "2026-12-24 07:21:17.314058",
+           "updated": "2026-12-24 07:21:17.651426",
+           "uuid": "46ac5471-6460-4646-8e3f-9e068316b2e7",
+           "alias": {
+            "display_name": "A",
+            "pointer": {
+             "type": "UUID",
+             "value": "46ac5471-6460-4646-8e3f-9e068316b2e7",
+             "name": "A"
+            }
+           }
+          }
+         },
+         "type": "AMOUNT"
+        },
+        {
+         "amount": {
+          "currency": "EUR",
+          "value": "1.00"
+         },
+         "amount_local": {
+          "currency": "EUR",
+          "value": "1.00"
+         },
+         "membership": {
+          "RegistryMembershipNonUser": {
+           "id": 542135565,
+           "created": "2026-12-24 07:21:17.325874",
+           "updated": "2026-12-24 07:21:17.654787",
+           "uuid": "458bd8af-221e-4b83-957b-1a729ff22f0d",
+           "alias": {
+            "display_name": "B",
+            "pointer": {
+             "type": "UUID",
+             "value": "458bd8af-221e-4b83-957b-1a729ff22f0d",
+             "name": "B"
+            }
+           }
+          }
+         },
+         "type": "AMOUNT"
+        },
+        {
+         "amount": {
+          "currency": "EUR",
+          "value": "1.00"
+         },
+         "amount_local": {
+          "currency": "EUR",
+          "value": "1.00"
+         },
+         "membership": {
+          "RegistryMembershipNonUser": {
+           "id": 542135566,
+           "created": "2026-12-24 07:21:17.332196",
+           "updated": "2026-12-24 07:21:17.658694",
+           "uuid": "f9459366-0ded-4ed9-b6d2-4b603279c8e7",
+           "alias": {
+            "display_name": "C",
+            "pointer": {
+             "type": "UUID",
+             "value": "f9459366-0ded-4ed9-b6d2-4b603279c8e7",
+             "name": "C"
+            }
+           }
+          }
+         },
+         "type": "AMOUNT"
+        }
+       ],
+       "attachment": [],
+       "category": "UNCATEGORIZED",
+       "category_custom": null,
+       "date": "2026-12-24 07:21:18.203094"
+      }
+     },
+     {
+      "RegistryEntry": {
+       "id": 2198342437,
+       "created": "2026-12-24 07:21:18.061636",
+       "updated": "2026-12-24 07:21:18.061636",
+       "uuid": "228fa4f4-51f3-4df4-8573-51aba4058bad",
+       "status": "ACTIVE",
+       "amount": {
+        "currency": "EUR",
+        "value": "5.00"
+       },
+       "amount_local": {
+        "currency": "EUR",
+        "value": "5.00"
+       },
+       "exchange_rate": "1",
+       "description": "Reimbursement",
+       "type": "MANUAL",
+       "type_transaction": "BALANCE",
+       "membership_owned": {
+        "RegistryMembershipNonUser": {
+         "id": 542135565,
+         "created": "2026-12-24 07:21:17.325874",
+         "updated": "2026-12-24 07:21:17.654787",
+         "uuid": "458bd8af-221e-4b83-957b-1a729ff22f0d",
+         "alias": {
+          "display_name": "B",
+          "pointer": {
+           "type": "UUID",
+           "value": "458bd8af-221e-4b83-957b-1a729ff22f0d",
+           "name": "B"
+          }
+         },
+         "status": "ACTIVE",
+         "setting": {
+          "auto_add_card_transaction": "INACTIVE",
+          "time_auto_add_card_transaction_end": null,
+          "time_auto_add_card_transaction_start": null,
+          "card_ids": [],
+          "card_labels": []
+         },
+         "auto_add_card_transaction": "NONE",
+         "remover": null
+        }
+       },
+       "allocations": [
+        {
+         "amount": {
+          "currency": "EUR",
+          "value": "5.00"
+         },
+         "amount_local": {
+          "currency": "EUR",
+          "value": "5.00"
+         },
+         "membership": {
+          "RegistryMembershipNonUser": {
+           "id": 542135563,
+           "created": "2026-12-24 07:21:17.013441",
+           "updated": "2026-12-24 07:21:17.638503",
+           "uuid": "4d0cbc7a-50ec-42df-bbe5-527af025ba6f",
+           "alias": {
+            "display_name": "tricount participant",
+            "pointer": {
+             "type": "UUID",
+             "value": "27dd2de1-95e5-449f-9ce6-2baeb3a27863",
+             "name": "tricount participant"
+            }
+           }
+          }
+         },
+         "type": "AMOUNT"
+        },
+        {
+         "amount": {
+          "currency": "EUR",
+          "value": "0.00"
+         },
+         "amount_local": {
+          "currency": "EUR",
+          "value": "0.00"
+         },
+         "membership": {
+          "RegistryMembershipNonUser": {
+           "id": 542135565,
+           "created": "2026-12-24 07:21:17.325874",
+           "updated": "2026-12-24 07:21:17.654787",
+           "uuid": "458bd8af-221e-4b83-957b-1a729ff22f0d",
+           "alias": {
+            "display_name": "B",
+            "pointer": {
+             "type": "UUID",
+             "value": "458bd8af-221e-4b83-957b-1a729ff22f0d",
+             "name": "B"
+            }
+           }
+          }
+         },
+         "type": "AMOUNT"
+        }
+       ],
+       "attachment": [],
+       "category": "UNCATEGORIZED",
+       "category_custom": null,
+       "date": "2026-12-24 07:21:17.967631"
+      }
+     },
+     {
+      "RegistryEntry": {
+       "id": 2198342432,
+       "created": "2026-12-24 07:21:17.847372",
+       "updated": "2026-12-24 07:21:17.847372",
+       "uuid": "a933cf04-de94-485f-a027-105291eb4d6a",
+       "status": "ACTIVE",
+       "amount": {
+        "currency": "EUR",
+        "value": "-10.01"
+       },
+       "amount_local": {
+        "currency": "EUR",
+        "value": "-10.01"
+       },
+       "exchange_rate": "1",
+       "description": "Pain",
+       "type": "MANUAL",
+       "type_transaction": "NORMAL",
+       "membership_owned": {
+        "RegistryMembershipNonUser": {
+         "id": 542135564,
+         "created": "2026-12-24 07:21:17.314058",
+         "updated": "2026-12-24 07:21:17.651426",
+         "uuid": "46ac5471-6460-4646-8e3f-9e068316b2e7",
+         "alias": {
+          "display_name": "A",
+          "pointer": {
+           "type": "UUID",
+           "value": "46ac5471-6460-4646-8e3f-9e068316b2e7",
+           "name": "A"
+          }
+         },
+         "status": "ACTIVE",
+         "setting": {
+          "auto_add_card_transaction": "INACTIVE",
+          "time_auto_add_card_transaction_end": null,
+          "time_auto_add_card_transaction_start": null,
+          "card_ids": [],
+          "card_labels": []
+         },
+         "auto_add_card_transaction": "NONE",
+         "remover": null
+        }
+       },
+       "allocations": [
+        {
+         "amount": {
+          "currency": "EUR",
+          "value": "-3.33"
+         },
+         "amount_local": {
+          "currency": "EUR",
+          "value": "-3.33"
+         },
+         "membership": {
+          "RegistryMembershipNonUser": {
+           "id": 542135564,
+           "created": "2026-12-24 07:21:17.314058",
+           "updated": "2026-12-24 07:21:17.651426",
+           "uuid": "46ac5471-6460-4646-8e3f-9e068316b2e7",
+           "alias": {
+            "display_name": "A",
+            "pointer": {
+             "type": "UUID",
+             "value": "46ac5471-6460-4646-8e3f-9e068316b2e7",
+             "name": "A"
+            }
+           }
+          }
+         },
+         "type": "AMOUNT"
+        },
+        {
+         "amount": {
+          "currency": "EUR",
+          "value": "-3.34"
+         },
+         "amount_local": {
+          "currency": "EUR",
+          "value": "-3.34"
+         },
+         "membership": {
+          "RegistryMembershipNonUser": {
+           "id": 542135565,
+           "created": "2026-12-24 07:21:17.325874",
+           "updated": "2026-12-24 07:21:17.654787",
+           "uuid": "458bd8af-221e-4b83-957b-1a729ff22f0d",
+           "alias": {
+            "display_name": "B",
+            "pointer": {
+             "type": "UUID",
+             "value": "458bd8af-221e-4b83-957b-1a729ff22f0d",
+             "name": "B"
+            }
+           }
+          }
+         },
+         "type": "AMOUNT"
+        },
+        {
+         "amount": {
+          "currency": "EUR",
+          "value": "-3.34"
+         },
+         "amount_local": {
+          "currency": "EUR",
+          "value": "-3.34"
+         },
+         "membership": {
+          "RegistryMembershipNonUser": {
+           "id": 542135566,
+           "created": "2026-12-24 07:21:17.332196",
+           "updated": "2026-12-24 07:21:17.658694",
+           "uuid": "f9459366-0ded-4ed9-b6d2-4b603279c8e7",
+           "alias": {
+            "display_name": "C",
+            "pointer": {
+             "type": "UUID",
+             "value": "f9459366-0ded-4ed9-b6d2-4b603279c8e7",
+             "name": "C"
+            }
+           }
+          }
+         },
+         "type": "AMOUNT"
+        }
+       ],
+       "attachment": [],
+       "category": "UNCATEGORIZED",
+       "category_custom": null,
+       "date": "2026-12-24 07:21:17.760280"
+      }
+     },
+     {
+      "RegistryEntry": {
+       "id": 2198342431,
+       "created": "2026-12-24 07:21:17.634533",
+       "updated": "2026-12-24 07:21:17.634533",
+       "uuid": "d3ed146e-97af-4c8f-af07-13045958eb41",
+       "status": "ACTIVE",
+       "amount": {
+        "currency": "EUR",
+        "value": "-30.00"
+       },
+       "amount_local": {
+        "currency": "EUR",
+        "value": "-30.00"
+       },
+       "exchange_rate": "1",
+       "description": "Courses",
+       "type": "MANUAL",
+       "type_transaction": "NORMAL",
+       "membership_owned": {
+        "RegistryMembershipNonUser": {
+         "id": 542135563,
+         "created": "2026-12-24 07:21:17.013441",
+         "updated": "2026-12-24 07:21:17.638503",
+         "uuid": "4d0cbc7a-50ec-42df-bbe5-527af025ba6f",
+         "alias": {
+          "display_name": "tricount participant",
+          "pointer": {
+           "type": "UUID",
+           "value": "27dd2de1-95e5-449f-9ce6-2baeb3a27863",
+           "name": "tricount participant"
+          }
+         },
+         "status": "ACTIVE",
+         "setting": {
+          "auto_add_card_transaction": "INACTIVE",
+          "time_auto_add_card_transaction_end": null,
+          "time_auto_add_card_transaction_start": null,
+          "card_ids": [],
+          "card_labels": []
+         },
+         "auto_add_card_transaction": "NONE",
+         "remover": null
+        }
+       },
+       "allocations": [
+        {
+         "amount": {
+          "currency": "EUR",
+          "value": "-7.50"
+         },
+         "amount_local": {
+          "currency": "EUR",
+          "value": "-7.50"
+         },
+         "membership": {
+          "RegistryMembershipNonUser": {
+           "id": 542135563,
+           "created": "2026-12-24 07:21:17.013441",
+           "updated": "2026-12-24 07:21:17.638503",
+           "uuid": "4d0cbc7a-50ec-42df-bbe5-527af025ba6f",
+           "alias": {
+            "display_name": "tricount participant",
+            "pointer": {
+             "type": "UUID",
+             "value": "27dd2de1-95e5-449f-9ce6-2baeb3a27863",
+             "name": "tricount participant"
+            }
+           }
+          }
+         },
+         "type": "AMOUNT"
+        },
+        {
+         "amount": {
+          "currency": "EUR",
+          "value": "-7.50"
+         },
+         "amount_local": {
+          "currency": "EUR",
+          "value": "-7.50"
+         },
+         "membership": {
+          "RegistryMembershipNonUser": {
+           "id": 542135564,
+           "created": "2026-12-24 07:21:17.314058",
+           "updated": "2026-12-24 07:21:17.651426",
+           "uuid": "46ac5471-6460-4646-8e3f-9e068316b2e7",
+           "alias": {
+            "display_name": "A",
+            "pointer": {
+             "type": "UUID",
+             "value": "46ac5471-6460-4646-8e3f-9e068316b2e7",
+             "name": "A"
+            }
+           }
+          }
+         },
+         "type": "AMOUNT"
+        },
+        {
+         "amount": {
+          "currency": "EUR",
+          "value": "-7.50"
+         },
+         "amount_local": {
+          "currency": "EUR",
+          "value": "-7.50"
+         },
+         "membership": {
+          "RegistryMembershipNonUser": {
+           "id": 542135565,
+           "created": "2026-12-24 07:21:17.325874",
+           "updated": "2026-12-24 07:21:17.654787",
+           "uuid": "458bd8af-221e-4b83-957b-1a729ff22f0d",
+           "alias": {
+            "display_name": "B",
+            "pointer": {
+             "type": "UUID",
+             "value": "458bd8af-221e-4b83-957b-1a729ff22f0d",
+             "name": "B"
+            }
+           }
+          }
+         },
+         "type": "AMOUNT"
+        },
+        {
+         "amount": {
+          "currency": "EUR",
+          "value": "-7.50"
+         },
+         "amount_local": {
+          "currency": "EUR",
+          "value": "-7.50"
+         },
+         "membership": {
+          "RegistryMembershipNonUser": {
+           "id": 542135566,
+           "created": "2026-12-24 07:21:17.332196",
+           "updated": "2026-12-24 07:21:17.658694",
+           "uuid": "f9459366-0ded-4ed9-b6d2-4b603279c8e7",
+           "alias": {
+            "display_name": "C",
+            "pointer": {
+             "type": "UUID",
+             "value": "f9459366-0ded-4ed9-b6d2-4b603279c8e7",
+             "name": "C"
+            }
+           }
+          }
+         },
+         "type": "AMOUNT"
+        }
+       ],
+       "attachment": [],
+       "category": "UNCATEGORIZED",
+       "category_custom": null,
+       "date": "2026-12-24 07:21:17.549110"
+      }
+     }
+    ],
+    "all_registry_gallery_attachment": [],
+    "setting": null
+   }
+  }
+ ],
+ "Pagination": {
+  "future_url": null,
+  "newer_url": null,
+  "older_url": null
+ }
+}

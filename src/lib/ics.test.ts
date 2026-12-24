@@ -16,6 +16,10 @@ const base: EventRow = {
   hostUserId: null,
   immichAlbumId: null,
   immichShareUrl: null,
+  tricountId: null,
+  tricountToken: null,
+  tricountDues: null,
+  tricountSyncedAt: null,
   rsvpDeadline: null,
   createdAt: 0,
 };
