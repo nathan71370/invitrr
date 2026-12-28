@@ -10,11 +10,11 @@
     "test": "node --test \"src/**/*.test.ts\""
   },
   "dependencies": {
-    "@azrodorza/inkrr": "^0.6.0",
+    "@azrodorza/inkrr": "^0.6.1",
     "@libsql/client": "^0.18.0",
     "drizzle-orm": "^0.45.4",
     "nanoid": "^6.0.2",
-    "next": "16.5.2",
+    "next": "16.5.3",
     "oidc-app-auth": "https://github.com/nathan71370/oidc-app-auth/archive/refs/tags/v0.4.0.tar.gz",
     "react": "19.3.1",
     "react-dom": "19.3.1",
@@ -27,7 +27,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^10.17.0",
-    "eslint-config-next": "16.5.2",
+    "eslint-config-next": "16.5.3",
     "tailwindcss": "^4",
     "typescript": "^6.0.3"
   }
