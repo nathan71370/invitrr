@@ -49,6 +49,9 @@ services:
       # Optional: where people change their display name and photo (a link on
       # the profile page). Unset, the link is not shown.
       DASHBOARD_URL: ${DASHBOARD_URL:-}
+      # Optional: address of a start page listing your apps. A home button in
+      # the header of signed-in pages leads there. Unset, there is no button.
+      HOME_URL: ${HOME_URL:-}
       IMMICH_URL: ${IMMICH_URL:-}
       IMMICH_API_KEY: ${IMMICH_API_KEY:-}
       # Optional: "1" lets a host create a Tricount for an event and shows who

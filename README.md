@@ -416,6 +416,7 @@ change.
 | `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET` | Invitrr's client with the provider (`convier`); required |
 | `OIDC_SCOPES` | `openid profile email groups` — `email` is needed to create or attach an account |
 | `DASHBOARD_URL` | optional: where people change their display name and photo (`https://dashboard.example.com`), linked from the profile page when sign-in gives no account page (`/auth/account`); when absent, the link is hidden |
+| `HOME_URL` | optional: address of a start page listing your apps (`https://start.example.com`); a home button in the header of signed-in pages leads there. No button without it |
 | `IMMICH_URL`, `IMMICH_API_KEY` | shared photo albums; when absent, the feature is hidden |
 | `TRICOUNT_ENABLED` | `1` to let hosts create a Tricount for an event (unofficial API, see above); off by default |
 | `TRICOUNT_USER_AGENT` | optional: the app version announced to Tricount, when the built-in one is refused |
